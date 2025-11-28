@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Are Beautiful</title>
+    <style>
+        body {
+            background-color: #FFC0CB; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+            transition: background-image 1s ease-in-out; 
+        }
+
+        #game-container {
+            background-color: rgba(255, 255, 255, 0.6); 
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            z-index: 10; 
+            position: relative; /* Needed for absolute positioning of candle */
+        }
+        
+        .start-button {
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .start-button:hover {
+            background-color: #c2185b;
+        }
+
+        #page-image {
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .mosaic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 2px;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .mosaic-item {
+            width: 100%;
+            height: 80px; 
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) brightness(1.5); 
+            opacity: 0.7; 
+            border-radius: 2px;
+        }
+
+        /* New styles for the cake and candle */
+        #cake-image {
+            max-width: 90%;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+        }
+
+        #candle-container {
+            position: absolute;
+            /* Adjust these values to position the candle on top of your cake image */
+            top: 25%; /* Example: adjust based on where the top of your cake is */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 20; /* Ensure candle is above cake */
+        }
+        
+        #candle-number {
+            font-size: 2.5em; /* Size for "23" */
+            font-weight: bold;
+            color: #d84315; /* Orange/red for candle number */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            line-height: 0.8; /* Adjust vertical spacing */
+            margin-bottom: 5px;
+        }
+
+        #candle-flame {
+            width: 25px; /* Size of the flame */
+            height: 40px;
+            background-image: url('https://www.freeiconspng.com/uploads/candle-flame-png-13.png'); /* Placeholder flame image */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: opacity 0.3s ease-out;
+        }
+
+        #candle-flame.hidden {
+            opacity: 0;
+        }
+
+        #blow-off-text {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <h1>Hey Birthday Girl!</h1>
+        <button class="start-button" onclick="startGame()">Click here if you are pretty</button>
+    </div>
+
+    <script>
+        const yourImageUrl = 'https://i.imgur.com/G5Yv783.jpeg'; 
+
+        const mosaicImageUrls = [
+            'https://i.imgur.com/G5Yv783.jpeg',
+            'https://i.imgur.com/l1x5J9N.jpeg',
+            'https://i.imgur.com/FwFkM3C.jpeg',
+            'https://i.imgur.com/39wYfC9.jpeg',
+            'https://i.imgur.com/4J1n3jS.jpeg',
+            'https://i.imgur.com/Uf64bXn.jpeg',
+            'https://i.imgur.com/g0tX5mU.jpeg',
+            'https://i.imgur.com/2s9VlqL.jpeg',
+            'https://i.imgur.com/R3aGf23.jpeg',
+            'https://i.imgur.com/K1Lg0jZ.jpeg'
+        ];
+
+        function startGame() {
+            const container = document.getElementById('game-container');
+            container.innerHTML = `
+                <h2>Yes Ma'am!!! You are Pretty</h2>
+                <img id="page-image" src="${yourImageUrl}" alt="A special picture for you">
+                <button class="start-button" onclick="nextStep()">Click here for your next clue</button>
+            `;
+        }
+        
+        function nextStep() {
+            const body = document.body;
+            const container = document.getElementById('game-container');
+
+            body.style.backgroundImage = 'none'; 
+            let existingMosaic = document.getElementById('mosaicBg');
+            if (existingMosaic) {
+                existingMosaic.remove();
+            }
+            body.innerHTML += '<div class="mosaic-background" id="mosaicBg"></div>'; 
+            const mosaicBg = document.getElementById('mosaicBg');
+            
+            let mosaicHtml = '';
+            for (let i = 0; i < 100; i++) { 
+                const randomIndex = Math.floor(Math.random() * mosaicImageUrls.length);
+                mosaicHtml += `<div class="mosaic-item" style="background-image: url('${mosaicImageUrls[randomIndex]}');"></div>`;
+            }
+            mosaicBg.innerHTML = mosaicHtml;
+
+            container.innerHTML = `
+                <p style="font-size: 1.3em; line-height: 1.6; margin-bottom: 30px;">
+                    I know you get this often in your life, but thanks for being a beautiful phase of my life.
+                    Please know this, that you deserve every bit of happiness this world has to offer.
+                </p>
+                <button class="start-button" onclick="finalStep()">Click to continue...</button>
+            `;
+            container.style.color = '#333'; 
+        }
+
+        function finalStep() {
+            const container = document.getElementById('game-container');
+            const body = document.body;
+
+            // Remove mosaic background (optional, or keep it if you like)
+            let existingMosaic = document.getElementById('mosaicBg');
+            if (existingMosaic) {
+                existingMosaic.remove();
+            }
+            // Revert to initial pink/rose background or set a new one if desired for the final page
+            body.style.backgroundImage = "url('https://www.transparenttextures.com/patterns/roses.png')";
+            body.style.backgroundColor = '#FFC0CB';
+
+            // Placeholder for cake image URL - **Please provide your cake image URL here!**
+            const cakeImageUrl = 'https://www.freeiconspng.com/uploads/cake-png-16.png'; // Example cake image
+
+            container.innerHTML = `
+                <p style="font-size: 1.4em; margin-bottom: 20px;">
+                    Since the bouquet I bought will make it tomorrow only, here is a virtual cake!
+                </p>
+                <div style="position: relative; display: inline-block;">
+                    <img id="cake-image" src="${cakeImageUrl}" alt="Birthday Cake">
+                    <div id="candle-container" onclick="blowOutCandle()">
+                        <span id="candle-number">23</span>
+                        <div id="candle-flame"></div>
+                    </div>
+                </div>
+                <p id="blow-off-text">Touch the candle to blow the light off and wish!</p>
+            `;
+            
+            // Adjust candle position after images are loaded for more accuracy
+            const cakeImg = document.getElementById('cake-image');
+            cakeImg.onload = () => {
+                const candleContainer = document.getElementById('candle-container');
+                // These values might need fine-tuning once you provide the actual cake image
+                candleContainer.style.top = `${cakeImg.offsetTop + cakeImg.height * 0.15}px`; 
+                candleContainer.style.left = `${cakeImg.offsetLeft + cakeImg.width * 0.5}px`;
+            };
+        }
+
+        function blowOutCandle() {
+            const candleFlame = document.getElementById('candle-flame');
+            candleFlame.classList.add('hidden'); // Hide the flame
+            const blowOffText = document.getElementById('blow-off-text');
+            blowOffText.textContent = "Your wish is granted! Happy Birthday, my love!";
+            blowOffText.style.fontWeight = 'bold';
+            blowOffText.style.color = '#e91e63';
+        }
+    </script>
+</body>
+</html>
